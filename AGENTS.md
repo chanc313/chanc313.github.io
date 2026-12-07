@@ -161,7 +161,7 @@ GitHub 登录经 Sveltia CMS Authenticator（Cloudflare Worker）完成 OAuth �
 - 以阅读为中心：正文宽度约 40rem，单栏，左对齐。
 - 配色：青灰纸色底、深石板色文字、靛蓝墨水色强调；深色模式同一套思路。
 - 字体：标题用霞鹜文楷（LXGW WenKai Screen，npm 包 lxgw-wenkai-screen-webfont，随网站自托管），正文用系统中文无衬线字体。
-- 克制：首页的大字介绍 + 按年份排列的目录是唯一的视觉重点，其他保持安静。不加卡片阴影、渐变、到处飞的动画。
+- 克制：首页按年份排列的目录是唯一的视觉重点，其他保持安静。首页大字介绍由博客主人 2026-12-07 去掉：`HOME_INTRO` 留空时，首页 `<h1>` 为 `visually-hidden`（内容取 `SITE_DESCRIPTION`）。不加卡片阴影、渐变、到处飞的动画。
 
 ## 检查
 
