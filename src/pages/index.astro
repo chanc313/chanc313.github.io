@@ -1,15 +1,22 @@
 ---
-// 首页：一句大字介绍 + 所有栏目的内容按年份汇总，每条标出所属栏目
+// 首页：所有栏目的内容按年份汇总，每条标出所属栏目；HOME_INTRO 不为空时，顶部再加一句大字介绍
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryIndex from '../components/EntryIndex.astro';
-import { HOME_INTRO } from '../consts';
+import { HOME_INTRO, SITE_DESCRIPTION } from '../consts';
 import { getAllEntries } from '../utils';
 
 const entries = await getAllEntries();
 ---
 
 <BaseLayout>
-  <h1 class="intro">{HOME_INTRO}</h1>
+  {/* 没有介绍时仍保留 <h1>，只对读屏软件和搜索引擎可见，与其他目录类页面一致 */}
+  {
+    HOME_INTRO ? (
+      <h1 class="intro">{HOME_INTRO}</h1>
+    ) : (
+      <h1 class="visually-hidden">{SITE_DESCRIPTION}</h1>
+    )
+  }
   {
     entries.length > 0 ? (
       <EntryIndex entries={entries} showColumn />

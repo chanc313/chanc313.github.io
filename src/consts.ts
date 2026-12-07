@@ -7,5 +7,5 @@ export const GITHUB_URL = 'https://github.com/chanc313';
 // 网站代码所在的 GitHub 仓库（写作页 /write/ 向这里提交文章）
 export const REPO = 'chanc313/chanc313.github.io';
 
-// 首页顶部的大字介绍\n 表示在这里换行
-export const HOME_INTRO = '在这里记录我想清楚的事，\n和还没想清楚的事。';
+// 首页顶部的大字介绍，\n 表示在这里换行；留空则首页不显示介绍（博客主人 2026-12-07 去掉）
+export const HOME_INTRO = '';
