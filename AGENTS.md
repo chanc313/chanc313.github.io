@@ -92,7 +92,7 @@
 
 ### 对话记录
 
-单独一行的 `@me` / `@ai` 开始一段发言，持续到下一个标记。`src/plugins/remark-chat-turns.mjs` 输出 `<section class="turn turn-me">` / `<section class="turn turn-ai">`。不用标题做标记，因为 AI 回答本身常含标题。对话记录发在 `posts`，打标签 `AI对话`（原 `chats` 栏目已并入，旧网址在 `astro.config.mjs` 的 `redirects` 跳转）。第一个标记之前的内容按普通正文渲染；插件对所有集合启用，不含标记的 Markdown 不受影响。
+单独一行的 `@me` / `@ai` 开始一段发言，持续到下一个标记。`src/plugins/remark-chat-turns.mjs` 输出 `<section class="turn turn-me">` / `<section class="turn turn-ai">`。不用标题做标记，因为 AI 回答本身常含标题。对话记录发在 `posts`，打标签 `AI对话`（原 `chats` 栏目已并入；它的旧网址跳转 2026-12-23 删除，因为目标页面都已不存在）。第一个标记之前的内容按普通正文渲染；插件对所有集合启用，不含标记的 Markdown 不受影响。
 
 ## 页面资源包
 
