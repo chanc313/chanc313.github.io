@@ -1,0 +1,26 @@
+# 每周体检：每周五上午 9:17（北京时间）构建网站并运行 scripts/check-site.mjs，含站外链接。
+# 站外链接只能在这里查：AI 维护所在的环境访问不了大部分外网。
+# 结果在本次运行页面的 Summary 和注解里；之后 AI 的每周任务读取结果，有问题就提 PR。
+# 只检查，不发布，不改仓库。
+name: Weekly check
+
+on:
+  schedule:
+    - cron: '17 1 * * 5' # GitHub 的定时用 UTC：周五 01:17 UTC = 北京时间周五 09:17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check -- --external
