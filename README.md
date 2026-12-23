@@ -237,7 +237,7 @@ AI 推送或合并 PR ────┘
 └── README.md               本文件
 ```
 
-`src/`、`src/content/`、`scripts/`、`.github/workflows/` 里各有一份 `README.md`，是写给维护者（AI 或人）的目录说明，不会出现在网站和后台里。
+`src/`、`src/content/`、`scripts/`、`.github/workflows/` 里各有一份 `README.md`，是写给维护者（AI 或人）的目录说明，不会出现在网站和后台里。这些说明不是定稿：代码变动时随之修改，某个目录变复杂、需要说明时可以新增一份（有几个位置放了会出问题，如 `public/`、`src/pages/`，AI 新增前会核对 `AGENTS.md`「目录说明」）。
 
 站名和首页介绍文字在 `src/consts.ts`，可直接修改；介绍留空时首页不显示。
 
