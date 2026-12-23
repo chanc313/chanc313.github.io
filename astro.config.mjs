@@ -11,10 +11,8 @@ export default defineConfig({
   site: 'https://chanc313.github.io',
   // 网址统一以 / 结尾。资源包里的相对引用（./bgm.mp3）依赖这一点才能解析到正确位置
   trailingSlash: 'always',
-  // 旧网址跳转：「AI对话」栏目于 2026-10-18 并入「文章」，改用标签 AI对话 归类
+  // 旧网址跳转。原「AI对话」栏目（/chats/）的两个跳转 2026-12-23 删除：目标页面都已不存在
   redirects: {
-    '/chats/': '/tags/AI对话/',
-    '/chats/site-capabilities/': '/posts/site-capabilities/',
     // 「非线性控制」原是文章栏目的 /posts/1/，2026-11-11 重写后移到技术理论的「非线性控制」话题
     '/posts/1/': '/theory/nonlinear-control/stability/',
   },
