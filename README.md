@@ -218,7 +218,8 @@ AI 推送或合并 PR ────┘
 ```
 .
 ├── src/
-│   ├── content/            内容：每个栏目一个目录，加 pages/（独立页面），每个页面一个文件夹，目录里可再嵌套
+│   ├── README.md           代码地图（给维护者看）
+│   ├── content/            内容：每个栏目一个目录，加 pages/（独立页面），每个页面一个文件夹，目录里可再嵌套；README.md 是内容目录的维护说明
 │   ├── columns.ts          栏目登记表
 │   ├── content.config.ts   每类内容可填的字段
 │   ├── consts.ts           站名、首页介绍文字、GitHub 链接
@@ -230,11 +231,13 @@ AI 推送或合并 PR ────┘
 │   ├── scripts/            浏览器端脚本：写作页的编辑与发布
 │   └── integrations/       构建扩展：发布页面素材、检查网站结构
 ├── public/                 原样发布的文件：网站图标、后台 admin/、共用素材 shared/
-├── scripts/check-site.mjs  每周体检的检查脚本
-├── .github/workflows/      自动构建与发布（deploy.yml）、每周体检（check.yml）
+├── scripts/                每周体检的检查脚本 check-site.mjs，附 README.md
+├── .github/workflows/      自动构建与发布（deploy.yml）、每周体检（check.yml），附 README.md
 ├── AGENTS.md               AI 维护规范（CLAUDE.md 指向它）
 └── README.md               本文件
 ```
+
+`src/`、`src/content/`、`scripts/`、`.github/workflows/` 里各有一份 `README.md`，是写给维护者（AI 或人）的目录说明，不会出现在网站和后台里。
 
 站名和首页介绍文字在 `src/consts.ts`，可直接修改；介绍留空时首页不显示。
 
