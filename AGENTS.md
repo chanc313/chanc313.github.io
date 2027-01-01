@@ -178,7 +178,7 @@ GitHub 登录经 Sveltia CMS Authenticator（Cloudflare Worker）完成 OAuth �
 博客主人 2026-12-23 定：每周五体检一次，加上审稿（只提意见，不改正文）。README「每周体检与审稿」是给博客主人的说明。
 
 - `scripts/check-site.mjs`（`npm run check`）检查 `dist/`：站内死链与锚点、`katex-error`、源文件公式里的 `\_`；`--external` 再查站外链接。新增"构建不报错但页面坏了"的检查加在这里。它不进 `deploy.yml`：内容直接提交到 `main`，检查失败会拦下发布，要改发布流程先问博客主人。
-- `.github/workflows/check.yml`：周五 01:17 UTC 跑 `build` + `check --external`，也可手动触发（`POST repos/chanc313/chanc313.github.io/actions/workflows/check.yml/dispatches`，`ref=main`）。每个问题是一条 `::error` 注解，用 `gh api repos/.../check-runs/<id>/annotations` 读（日志下载地址不在 AI 环境的网络白名单内）。
+- `.github/workflows/check.yml`：周五 01:17 UTC 跑 `build` + `check --external`，也可手动触发（`POST repos/chanc313/chanc313.github.io/actions/workflows/check.yml/dispatches`，`ref=main`）。每个问题是一条 `::error` 注解（站外链接 401/403/429/5xx/超时记为「存疑」，是 `::warning`，不让运行失败），用 `gh api repos/.../check-runs/<id>/annotations` 读（日志下载地址不在 AI 环境的网络白名单内）。
 - 每周任务在「自动化博客体检与审稿」线程里运行（周五 10:53 北京时间），步骤写在定时任务的提示里。要点：修复走 PR、不自己合并（每周任务的 PR 例外于「AI 可自行合并」的授权，由博客主人合并）；改网址或正文的修复先问；依赖只做 semver 范围内的升级，`katex` 必须与 rehype-katex 依赖的版本一致，不跟着 `npm outdated` 升主版本；Sveltia CMS 的版本在 `public/admin/index.html`，升级要在 `/admin/` 实际验证，AI 环境做不到，只报告新版本。
 - 审稿：过去 7 天 `src/content/` 有改动的文章，查推导、符号一致性、跳步、与所引教材是否相符；能用 sympy/numpy 验证的就验证。大部分文章是 AI 根据博客主人的素材写的，同一个模型审自己写的稿容易漏同类错误，所以每条意见要有依据（推导步骤、计算结果或来源章节），不写"看起来没问题"。
 

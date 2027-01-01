@@ -9,6 +9,8 @@
 //
 // 发现问题时退出码为 1。在 GitHub Actions 里运行时，每个问题同时输出为一条注解（::error），
 // 并把汇总写进运行页面的 Summary。
+// 站外链接返回 401、403、429、5xx 或超时，多半是对方网站拒绝自动访问或临时故障（doi.org 跳转到的
+// 出版社网站常这样），只记为「存疑」（::warning），不算失败，以免每周体检都因误报变红。
 
 import { readdirSync, readFileSync, existsSync, statSync, appendFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -59,7 +61,8 @@ function idsOf(file) {
   return idCache.get(file);
 }
 
-/** @type {{ kind: string, where: string, detail: string }[]} */
+/** warn 为 true 的是「存疑」：列出来请人判断，但不让体检失败 */
+/** @type {{ kind: string, where: string, detail: string, warn?: boolean }[]} */
 const problems = [];
 /** 站外链接 → 出现在哪些页面 */
 const external = new Map();
@@ -135,9 +138,15 @@ if (checkExternal) {
     results.push(...(await Promise.all(urls.slice(i, i + 4).map(probe))));
   }
   for (const [url, status] of results) {
-    if (status !== 'ok') {
-      problems.push({ kind: '站外链接失效', where: [...external.get(url)].join('、'), detail: `${url}（${status}）` });
-    }
+    if (status === 'ok') continue;
+    // 404、410、域名不存在等才是确定的失效；拒绝访问、限流、服务器错误、超时只算存疑
+    const doubtful = /^HTTP (401|403|429|5\d\d)$/.test(status) || status === 'TimeoutError';
+    problems.push({
+      kind: doubtful ? '站外链接存疑' : '站外链接失效',
+      where: [...external.get(url)].join('、'),
+      detail: `${url}（${status}）`,
+      warn: doubtful,
+    });
   }
 }
 
@@ -162,10 +171,10 @@ console.log(`检查了 ${html.size} 个页面，${external.size} 个站外链接
 if (problems.length === 0) {
   console.log('没有发现问题');
 } else {
-  console.log(`发现 ${problems.length} 个问题：`);
+  console.log(`发现 ${problems.length} 个问题（其中存疑 ${problems.filter((p) => p.warn).length} 个）：`);
   for (const p of problems) {
     console.log(`  [${p.kind}] ${p.where}：${p.detail}`);
-    if (inCI) console.log(`::error title=${p.kind}::${p.where}：${p.detail}`);
+    if (inCI) console.log(`::${p.warn ? 'warning' : 'error'} title=${p.kind}::${p.where}：${p.detail}`);
   }
 }
 if (inCI && process.env.GITHUB_STEP_SUMMARY) {
@@ -177,4 +186,4 @@ if (inCI && process.env.GITHUB_STEP_SUMMARY) {
       : `## 网站体检：${problems.length} 个问题\n\n| 类型 | 位置 | 详情 |\n|---|---|---|\n${rows.join('\n')}\n`,
   );
 }
-process.exit(problems.length === 0 ? 0 : 1);
+process.exit(problems.some((p) => !p.warn) ? 1 : 0);
